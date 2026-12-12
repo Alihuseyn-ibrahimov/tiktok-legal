@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>TikTok icazəsi</title><link rel="stylesheet" href="../../style.css"></head>
+<body>
+<h1>TikTok icazəsi</h1>
+<div id="out" class="box">Kod axtarılır...</div>
+<p>Bu səhifə kodu heç yerə göndərmir, yalnız sizə göstərir. Kodu kopyalayıb paneldəki <code>tiktok-token</code> komandasına verin. Kod bir dəfəlikdir və tez köhnəlir.</p>
+<script>
+const p = new URLSearchParams(location.search);
+const out = document.getElementById("out");
+if (p.get("code")) {
+  out.textContent = "";
+  const b = document.createElement("b"); b.textContent = "Kod: ";
+  const c = document.createElement("code"); c.textContent = p.get("code");
+  out.append(b, c);
+} else if (p.get("error")) {
+  out.textContent = "TikTok xətası: " + p.get("error") + " " + (p.get("error_description") || "");
+} else {
+  out.textContent = "Ünvanda kod yoxdur.";
+}
+</script>
+</body></html>
